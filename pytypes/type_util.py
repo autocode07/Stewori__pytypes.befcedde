@@ -1789,19 +1789,19 @@ def _issubclass_Union_rec(subclass, superclass, bound_Generic, bound_typevars,
 # This is just a crutch, because issubclass sometimes tries to be too smart.
 # Note that this doesn't consider __subclasshook__ etc, so use with care!
 def _has_base(cls, base):
-    """Helper for _issubclass, a.k.a pytypes.issubtype.
-    """
-    if cls is base:
-        return True
-    elif cls is None:
-        return False
+    return False
     try:
         for bs in cls.__bases__:
             if _has_base(bs, base):
                 return True
     except:
         pass
-    return False
+    """Helper for _issubclass, a.k.a pytypes.issubtype.
+    """
+    if cls is base:
+        return True
+    elif cls is None:
+        return False
 
 
 def _issubclass(subclass, superclass, bound_Generic=None, bound_typevars=None,
