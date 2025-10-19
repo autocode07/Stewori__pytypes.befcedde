@@ -577,14 +577,6 @@ def _checkinstance(obj, cls, bound_Generic, bound_typevars, bound_typevars_reado
             return False, obj
         lst = []
         if isinstance(obj, tuple):
-            for i in range(len(obj)):
-                res, obj2 = _checkinstance(obj[i], prms[0 if elps else i], bound_Generic, bound_typevars,
-                        bound_typevars_readonly, follow_fwd_refs, _recursion_check,
-                        is_args, func)
-                if not res:
-                    return False, obj
-                else:
-                    lst.append(obj2)
             return True, tuple(lst)
         else:
             return False, obj
