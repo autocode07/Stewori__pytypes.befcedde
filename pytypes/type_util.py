@@ -174,9 +174,8 @@ def _extra_inv(tp):
 
 
 def _is_extra(tp):
-    if _typing_3_7 and not isclass(tp):
-        return False
-    return tp in _extra_dict
+    """TODO: Implement this function"""
+    pass
 
 
 def get_orig_class(obj, default_to__class__=False):
@@ -2711,24 +2710,6 @@ class TypeAgent(object):
             threading.setprofile(self)
         self._active, self._pending = True, False
 
-    def stop(self):
-        if self._active and not self._pending:
-            self._pending = True
-            if sys.getprofile() is self:
-                sys.setprofile(self._previous_profiler)
-                if not self._previous_profiler is None and \
-                        isinstance(self._previous_profiler, TypeAgent):
-                    self._previous_profiler._set_caller_level_shift(0)
-            else:
-                if sys.getprofile() is not None or not self._cleared:
-                    warn('the system profiling hook has changed unexpectedly')
-            if self.all_threads:
-                if threading._profile_hook is self:
-                    threading.setprofile(self._previous_thread_profiler)
-                else:  # pragma: no cover
-                    warn('the threading profiling hook has changed unexpectedly')
-            self._active, self._pending = False, False
-
     def __enter__(self):
         self.start()
         return self
@@ -2737,61 +2718,5 @@ class TypeAgent(object):
         self.stop()
 
     def __call__(self, frame, event, arg):
-        if not self._active and not self._pending:
-            # This happens if all_threads was enabled and a thread was created when the checker was
-            # running but was then stopped. The thread's profiler callback can't be reset any other
-            # way but this.
-            sys.setprofile(self._previous_thread_profiler)
-            return
-        if self._pending:
-            if self._previous_profiler is not None:
-                self._previous_profiler(frame, event, arg)
-        else:
-            # If an actual profiler is running, don't include the type checking times in its results
-            if event == 'call':
-                if self._is_checking():
-                    try:
-                        #check_argument_types(caller_level=self._caller_level_shift+1)
-                        _check_caller_type(False, caller_level=self._caller_level_shift+1)
-                    except RuntimeError:
-                        # Caller could not be determined.
-                        pass
-                    except pytypes.TypeCheckError:
-                        _saved_profilers[threading.current_thread().ident] = self
-                        self._cleared = True
-                        raise
-                if self._previous_profiler is not None:
-                    self._previous_profiler(frame, event, arg)
-            elif event == 'return':
-                if self._previous_profiler is not None:
-                    self._previous_profiler(frame, event, arg)
-                if self._is_checking():
-                    try:
-                        _check_caller_type(True, None, arg, caller_level=self._caller_level_shift+1)
-                    except RuntimeError:
-                        # Caller could not be determined.
-                        pass
-                    except pytypes.TypeCheckError:
-                        _saved_profilers[threading.current_thread().ident] = self
-                        self._cleared = True
-                        raise
-                    except TypeError:
-                        # Caller could not be determined.
-                        pass
-                if self._is_logging():
-                    try:
-                        cllable, clss, slf, clsm, prop, prop_getter = \
-                                _get_current_call_info(caller_level=self._caller_level_shift+1)
-                        act_func = util._actualfunc(cllable)
-                        specs = util.getargspecs(act_func)
-                        call_args = util.get_current_args(self._caller_level_shift+1, cllable,
-                                util.getargnames(specs))
-                        if slf or clsm:
-                            call_args = call_args[1:]
-                        pytypes.log_type(call_args, arg, cllable if prop is None else prop,
-                                slf, prop_getter, clss, specs)
-                    except:
-                        pass
-            else:
-                if self._previous_profiler is not None:
-                    self._previous_profiler(frame, event, arg)
+        """TODO: Implement this function"""
+        pass
