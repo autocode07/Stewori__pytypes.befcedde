@@ -919,10 +919,16 @@ def _typeinspect_func(func, do_typecheck, do_logging, \
         return checker_tp
 
 
-def typechecked_class(cls, force = False, force_recursive = False):
+def typechecked_class(cls, force=False, force_recursive=False):
     """Works like typechecked, but is only applicable to classes.
     """
-    return _typechecked_class(cls, set(), force, force_recursive)
+    if not pytypes.checking_enabled:
+        return cls
+    assert(isclass(cls))
+    if not force and is_no_type_check(cls):
+        return cls
+    cache = set()
+    return _typechecked_class(cls, cache, force, force_recursive)
 
 
 def _typechecked_class(cls, cache, force = False, force_recursive = False, nesting = None):
