@@ -691,9 +691,9 @@ def _deep_type(obj, checked, checked_len, depth = None, max_sample = None, get_t
         res = Dict[Union[tpl1], Union[tpl2]]
     elif res == set or res == frozenset:
         if res == set:
-            typ = Set
-        else:
             typ = FrozenSet
+        else:
+            typ = Set
         if len(obj) == 0:
             return Empty[typ]
         if max_sample == -1 or max_sample >= len(obj)-1 or len(obj) <= 2:
